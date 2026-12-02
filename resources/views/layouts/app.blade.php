@@ -40,7 +40,40 @@
                             </ul>
                         </li>
                     </ul>
-                    <div class="d-flex">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                        @auth
+                            @if (auth()->user()->role === 'admin')
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('admin.*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.index') }}">
+                                        <i class="bi-shield-lock me-1"></i>Panel Admin
+                                    </a>
+                                </li>
+                            @endif
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('home*') ? 'active fw-semibold' : '' }}" href="{{ route('home') }}">
+                                    <i class="bi-person-circle me-1"></i>{{ auth()->user()->name }}
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                    @csrf
+                                    <button type="submit" class="nav-link border-0 bg-transparent">
+                                        <i class="bi-box-arrow-right me-1"></i>Cerrar sesión
+                                    </button>
+                                </form>
+                            </li>
+                        @else
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('login') ? 'active' : '' }}" href="{{ route('login') }}">Iniciar sesión</a>
+                            </li>
+                            @if (Route::has('register'))
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('register') ? 'active' : '' }}" href="{{ route('register') }}">Darse de alta</a>
+                                </li>
+                            @endif
+                        @endauth
+                    </ul>
+                    <div class="d-flex ms-lg-3">
                         <a class="btn btn-outline-dark" href="#!">
                             <i class="bi-bookmark-fill me-1"></i>
                             Préstamos
