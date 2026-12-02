@@ -14,12 +14,16 @@
                         <h5 class="card-title fw-bolder">
                             <i class="bi-book me-2"></i>Libros
                         </h5>
-                        <p class="card-text text-muted">
-                            Alta, edición y baja de los libros disponibles en el catálogo.
+                        <p class="card-text text-muted mb-2">
+                            Alta y consulta de los libros registrados en el catálogo.
+                        </p>
+                        <p class="card-text text-muted mb-0">
+                            Total de libros: <strong>{{ $librosCount }}</strong>
                         </p>
                     </div>
-                    <div class="card-footer bg-transparent border-top-0 pb-3">
-                        <span class="badge bg-secondary">Próximamente</span>
+                    <div class="card-footer bg-transparent border-top-0 pb-3 d-flex gap-2 flex-wrap">
+                        <a href="{{ route('libro.index') }}" class="btn btn-outline-dark btn-sm">Ver libros</a>
+                        <a href="{{ route('libro.create') }}" class="btn btn-dark btn-sm">Nuevo libro</a>
                     </div>
                 </div>
             </div>
@@ -30,12 +34,16 @@
                         <h5 class="card-title fw-bolder">
                             <i class="bi-feather me-2"></i>Autores
                         </h5>
-                        <p class="card-text text-muted">
-                            Alta y gestión de autores vinculados a los libros de la biblioteca.
+                        <p class="card-text text-muted mb-2">
+                            Alta y consulta de los autores vinculados a la biblioteca.
+                        </p>
+                        <p class="card-text text-muted mb-0">
+                            Total de autores: <strong>{{ $autoresCount }}</strong>
                         </p>
                     </div>
-                    <div class="card-footer bg-transparent border-top-0 pb-3">
-                        <span class="badge bg-secondary">Próximamente</span>
+                    <div class="card-footer bg-transparent border-top-0 pb-3 d-flex gap-2 flex-wrap">
+                        <a href="{{ route('autor.index') }}" class="btn btn-outline-dark btn-sm">Ver autores</a>
+                        <a href="{{ route('autor.create') }}" class="btn btn-dark btn-sm">Nuevo autor</a>
                     </div>
                 </div>
             </div>

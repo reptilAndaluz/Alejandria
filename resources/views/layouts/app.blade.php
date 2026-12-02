@@ -45,8 +45,14 @@
                             @if (auth()->user()->role === 'admin')
                                 <li class="nav-item">
                                     <a class="nav-link {{ request()->routeIs('admin.*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.index') }}">
-                                        <i class="bi-shield-lock me-1"></i>Panel Admin
+                                        <i class="bi-shield-lock me-1"></i>Panel
                                     </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('autor.*') ? 'active fw-semibold' : '' }}" href="{{ route('autor.index') }}">Autores</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('libro.*') ? 'active fw-semibold' : '' }}" href="{{ route('libro.index') }}">Libros</a>
                                 </li>
                             @endif
                             <li class="nav-item">
@@ -100,22 +106,7 @@
 
         <!-- Main content-->
         <main class="flex-grow-1">
-            @if (session('success') || session('error'))
-                <div class="container px-4 px-lg-5 pt-4">
-                    @if (session('success'))
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-                        </div>
-                    @endif
-                    @if (session('error'))
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            {{ session('error') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-                        </div>
-                    @endif
-                </div>
-            @endif
+            @include('partials.alerts')
 
             @yield('content')
         </main>
