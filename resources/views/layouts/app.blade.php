@@ -30,15 +30,6 @@
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('index') ? 'active' : '' }}" aria-current="page" href="{{ route('index') }}">Inicio</a>
                         </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Catálogo</a>
-                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" href="{{ route('index') }}">Todos los libros</a></li>
-                                <li><hr class="dropdown-divider" /></li>
-                                <li><a class="dropdown-item" href="#!">Más prestados</a></li>
-                                <li><a class="dropdown-item" href="#!">Novedades</a></li>
-                            </ul>
-                        </li>
                     </ul>
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
                         @auth
@@ -79,13 +70,6 @@
                             @endif
                         @endauth
                     </ul>
-                    <div class="d-flex ms-lg-3">
-                        <a class="btn btn-outline-dark" href="#!">
-                            <i class="bi-bookmark-fill me-1"></i>
-                            Préstamos
-                            <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
-                        </a>
-                    </div>
                 </div>
             </div>
         </nav>
